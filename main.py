@@ -1,14 +1,18 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from google import genai
 from PIL import Image
+from dotenv import load_dotenv
 import io
 import json
+import os
+
+load_dotenv()
 
 # 1. Initialize the App
 app = FastAPI()
 
 # 2. Configure the Modern Gemini Client
-client = genai.Client(api_key="AIzaSyDhOBRyKWZy2pYcoq4m-yu8-afiZ1CB8wE") 
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 @app.get("/")
 def health_check():
